@@ -1,0 +1,12 @@
+{
+  "raw_5plus_rows_before_cross_quarter_dedup": 2030384,
+  "full_polypharmacy_5plus": 1598286,
+  "hospitalization": 549136,
+  "death": 170085,
+  "combined": 657713,
+  "missing_age": 499470,
+  "quarters": 26,
+  "time_window": "2020 Q1\u20132026 Q2",
+  "deduplication": "latest caseversion across all DEMO records, BEFORE medication filter; ties by fda_dt, quarter, primaryid",
+  "difference_from_previous_summary": -1
+}

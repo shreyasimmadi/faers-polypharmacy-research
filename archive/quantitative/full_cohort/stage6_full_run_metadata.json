@@ -1,0 +1,17 @@
+{
+  "cohort_n": 1598286,
+  "train_n": 1033087,
+  "validation_n": 211161,
+  "test_n": 354038,
+  "splits": "train 2020-2023, validation 2024, test 2025-2026 Q2",
+  "features": [
+    "age_years",
+    "age_missing",
+    "sex_female",
+    "sex_male",
+    "medication_count",
+    "suspect_drug_count"
+  ],
+  "target": "hospitalization_or_death",
+  "runtime_seconds": 31.8
+}

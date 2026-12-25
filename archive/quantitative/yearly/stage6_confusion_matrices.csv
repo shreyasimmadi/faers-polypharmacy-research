@@ -1,0 +1,7 @@
+model,setting,tn,fp,fn,tp
+Logistic regression,default_0.50,150981,37136,84064,47481
+Logistic regression,validation_recall_80pct,74075,114042,26626,104919
+Random forest,default_0.50,148875,39242,71389,60156
+Random forest,validation_recall_80pct,86319,101798,26446,105099
+Gradient boosting,default_0.50,148304,39813,71304,60241
+Gradient boosting,validation_recall_80pct,85697,102420,26553,104992

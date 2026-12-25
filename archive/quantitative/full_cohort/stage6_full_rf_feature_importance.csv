@@ -1,0 +1,7 @@
+model,feature,importance
+Random forest,age_years,0.3119013372774978
+Random forest,age_missing,0.22931563862841892
+Random forest,sex_female,0.061262385071670165
+Random forest,sex_male,0.06277041144422303
+Random forest,medication_count,0.104470168577597
+Random forest,suspect_drug_count,0.230280059000593

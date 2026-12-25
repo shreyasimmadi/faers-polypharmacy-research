@@ -1,0 +1,7 @@
+outcome,test,statistic,p_value,effect_size,effect_value,positive_median,negative_median
+serious,sex vs outcome chi-square,15951.704182026728,0.0,Cramers V,0.09990226734289585,,
+serious,medication count Mann-Whitney U,342503303526.0,0.0,rank-biserial,0.10729208958537528,9.0,8.0
+ho,sex vs outcome chi-square,10082.504203953638,0.0,Cramers V,0.07942477755718648,,
+ho,medication count Mann-Whitney U,320961486340.0,0.0,rank-biserial,0.11419643827086001,9.0,8.0
+de,sex vs outcome chi-square,9514.173644346281,0.0,Cramers V,0.07715380304610381,,
+de,medication count Mann-Whitney U,129801460735.0,0.0,rank-biserial,0.06869087151237663,9.0,8.0

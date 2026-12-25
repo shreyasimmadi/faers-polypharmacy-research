@@ -1,0 +1,9 @@
+split,timing,n
+test,report earlier than last listing,4365
+test,report later than last listing,1
+test,same quarter,5
+train,report earlier than last listing,14949
+train,report later than last listing,10
+train,same quarter,26
+validation,report earlier than last listing,2032
+validation,same quarter,8

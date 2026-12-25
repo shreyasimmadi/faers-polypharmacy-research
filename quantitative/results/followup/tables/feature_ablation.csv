@@ -1,0 +1,4 @@
+features,columns,validation_average_precision,validation_roc_auc
+Base features,11,0.5456691518345591,0.6500070068535783
+Base and medication identities,4011,0.6951260275272062,0.777555045972964
+"Base, medication identities and pairs",4267,0.6970906197495029,0.7790620468490244

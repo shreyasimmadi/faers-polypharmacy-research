@@ -1,4 +1,4 @@
-# Polypharmacy and reported serious outcomes
+# Polypharmacy and ML Prediction Research
 
 A University of Maryland FIRE Computing & Society study combining qualitative literature synthesis with machine learning and statistical analysis of FDA Adverse Event Reporting System (FAERS) reports.
 

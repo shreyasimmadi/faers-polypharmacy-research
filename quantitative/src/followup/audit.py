@@ -7,8 +7,15 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from scipy import sparse
 from design import transform
-from refit import metrics,out
+from refit import metrics
+
+predictions_path=Path('work/held_out_predictions.csv.gz')
+if not predictions_path.is_file():
+    raise FileNotFoundError("Run quantitative/src/evaluate.py before the follow-up audit.")
+out=Path('work/followup_audit')
 tabledir=out/'tables'
+tabledir.mkdir(parents=True,exist_ok=True)
+(out/'figures').mkdir(parents=True,exist_ok=True)
 cases=pd.read_csv('quantitative/data/full_cohort_case_level_with_splits.csv.gz')
 raw=sparse.load_npz('work/identities.npz')
 cases['deletion_listed']=np.load('work/deletion_list_flag.npy')
@@ -29,8 +36,13 @@ for name,mask in [('primary',np.ones(len(cases),bool)),('clean',~cases.deletion_
     s=cases[mask].groupby(['year','split']).agg(n=('caseid','size'),positive=('serious','sum')).reset_index()
     s['cohort']=name;s['within_year_fraction']=s.n/s.groupby('year').n.transform('sum');counts.append(s)
 pd.concat(counts).to_csv(tabledir/'yearly_partitions.csv',index=False)
-test=cases.query("split=='test'").merge(pd.read_csv('work/held_out_predictions.csv.gz',usecols=['caseid','LightGBM']),on='caseid',validate='one_to_one')
-assert len(test)==319662
+test=cases.query("split=='test'").merge(
+    pd.read_csv(predictions_path,usecols=['caseid','LightGBM']),
+    on='caseid',how='outer',validate='one_to_one',indicator=True
+)
+if not test['_merge'].eq('both').all() or test.LightGBM.isna().any():
+    raise ValueError("Predictions must match every test case exactly once.")
+test=test.drop(columns='_merge')
 cut=pd.read_csv('quantitative/results/primary/model_metrics.csv').query("experiment=='LightGBM' and setting=='F1' and partition=='validation'").threshold.item()
 subs=[]
 for var in ['age_group','sex_clean']:

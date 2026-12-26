@@ -1,0 +1,2 @@
+{"caseid":"demo-001","year":2024,"age_years":62,"sex_clean":"Female","medications":[{"drugname":"ACETAMINOPHEN"},{"drugname":"ASPIRIN"},{"drugname":"PREDNISONE"},{"drugname":"FUROSEMIDE"},{"drugname":"OMEPRAZOLE"}]}
+{"caseid":"demo-002","year":2025,"age_years":null,"sex_clean":"Male","medications":[{"drugname":"ATORVASTATIN"},{"drugname":"LISINOPRIL"},{"drugname":"GABAPENTIN"},{"drugname":"FOLIC ACID"},{"drugname":"PANTOPRAZOLE","prod_ai":"PANTOPRAZOLE"}]}

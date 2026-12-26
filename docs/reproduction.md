@@ -27,3 +27,29 @@ The follow-up audit expects `work/held_out_predictions.csv.gz`, which is not inc
 ## Interpretation
 
 Follow-up cohorts and targets differ. Compare sample sizes, outcomes and splits before interpreting differences in scores. Load serialized models only from a trusted source.
+
+## Scoring example reports
+
+The saved primary LightGBM model can score a JSONL file of FAERS-style reports. The [example input](../quantitative/examples/prediction_input.jsonl) contains two synthetic records for demonstrating the file format. They do not represent actual patients or medication recommendations.
+
+After installing the dependencies listed above, run from the repository root.
+
+```bash
+python quantitative/src/predict.py quantitative/examples/prediction_input.jsonl
+```
+
+Each line must be a separate JSON object with the following fields.
+
+| Field | Format |
+| --- | --- |
+| `caseid` | Report identifier, returned with the score |
+| `year` | Numeric report year |
+| `age_years` | Age in years as a number, or `null` if missing |
+| `sex_clean` | `Female` or `Male` for the corresponding indicator, or another value for neither |
+| `medications` | Array of objects with a `drugname` string and an optional `prod_ai` ingredient string |
+
+Each report needs at least five distinct nonempty reported medication names after trimming and uppercasing. The script uses the normalized ingredient when supplied and otherwise uses the reported name to match the saved feature vocabulary. Identities outside that vocabulary do not set a model feature, but distinct reported names still count toward the five-name requirement.
+
+The command prints CSV with the report ID, model score, validation-selected threshold and a Boolean indicating whether the score meets that threshold. The default model is `LightGBM` and the default threshold setting is `F1`. The saved primary model is in `quantitative/models/`.
+
+Scores describe the model's classification of recorded hospitalization or death in FAERS reports. They cannot establish causality or estimate an individual patient's risk. Use synthetic or appropriately de-identified inputs and avoid committing sensitive records.

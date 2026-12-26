@@ -26,3 +26,5 @@ See the [reproduction notes](../docs/reproduction.md) for commands and required 
 The saved Python model uses [features.json](configs/features.json). Follow-up models have their own matching feature specifications.
 
 For a runnable scoring example and the JSONL input schema, see [Scoring example reports](../docs/reproduction.md#scoring-example-reports).
+
+See [saved-model evaluation](../docs/reproduction.md#evaluate-the-saved-lightgbm-model) for generating case-level test predictions, comparing metrics and running the follow-up audit.
